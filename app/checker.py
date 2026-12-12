@@ -98,10 +98,10 @@ def print_results(results: list[CheckResult]) -> None:
 
 
 if __name__ == "__main__":
-    from app.database import init_db, save_results
+    from app.database import get_all_hosts, init_db, save_results
 
     init_db()
-    hosts = load_hosts()
+    hosts = get_all_hosts()
     results = run_checks(hosts)
     print_results(results)
     save_results(results)
